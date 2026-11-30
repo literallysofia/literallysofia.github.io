@@ -1,9 +1,9 @@
 {
   "year": 2026,
-  "fetchedAt": "2026-11-27T10:06:23.295Z",
-  "minutes": 11584,
+  "fetchedAt": "2026-11-30T18:33:59.894Z",
+  "minutes": 11674,
   "topGenre": "pop",
-  "artists": 660,
+  "artists": 662,
   "topAlbums": [
     {
       "name": "Ego Death At A Bachelorette Party",
@@ -71,6 +71,12 @@
       "url": "https://open.spotify.com/track/0ElVpg9XIswx3XWs6kUj6a"
     },
     {
+      "name": "hate that i made you love me",
+      "artist": "Ariana Grande",
+      "image": "https://i.scdn.co/image/ab6742d3000053b7b959893e0a9b69575e3a561f",
+      "url": "https://open.spotify.com/track/3sLsICFrhFhXZlRFb3f2jB"
+    },
+    {
       "name": "Parachute",
       "artist": "Hayley Williams",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/67/85/2567853a-dfde-a051-6ab6-3ae574d49639/57942.jpg/768x768bb.jpg",
@@ -81,12 +87,6 @@
       "artist": "Twenty One Pilots",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/d0/6d/b7d06d2d-2083-f417-b18d-f8ac862547b0/075679588968.jpg/768x768bb.jpg",
       "url": "https://open.spotify.com/track/0TlcczkVTGpinpkGJpT81L"
-    },
-    {
-      "name": "hate that i made you love me",
-      "artist": "Ariana Grande",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/97/01/dc9701ca-b443-2a84-1966-bccee0adf0e7/26UMGIM66898.rgb.jpg/600x600bb.jpg",
-      "url": "https://open.spotify.com/track/3sLsICFrhFhXZlRFb3f2jB"
     },
     {
       "name": "Nobody's Home",
