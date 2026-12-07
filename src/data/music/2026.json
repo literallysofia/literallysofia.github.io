@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "fetchedAt": "2026-11-30T18:33:59.894Z",
-  "minutes": 11674,
+  "fetchedAt": "2026-12-07T18:39:42.798Z",
+  "minutes": 11854,
   "topGenre": "pop",
   "artists": 662,
   "topAlbums": [
@@ -30,10 +30,10 @@
       "url": null
     },
     {
-      "name": "PRIMA",
-      "artist": "ADÉLA",
-      "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
-      "url": "https://open.spotify.com/album/2yDFVH9CeOHt0sc9eI0aBs"
+      "name": "Dopamine Chamber",
+      "artist": "Fontaines D.C.",
+      "image": "https://i.scdn.co/image/ab67616d0000b273fbecc7ddcbffd09181ce01ba",
+      "url": "https://open.spotify.com/album/0JICUfSKOdGqzE9FJSrNci"
     }
   ],
   "topArtists": [
@@ -73,14 +73,14 @@
     {
       "name": "hate that i made you love me",
       "artist": "Ariana Grande",
-      "image": "https://i.scdn.co/image/ab6742d3000053b7b959893e0a9b69575e3a561f",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/c3/77/51c37770-35e0-71e3-df52-7420e7d63898/26UM1IM51134.rgb.jpg/600x600bb.jpg",
       "url": "https://open.spotify.com/track/3sLsICFrhFhXZlRFb3f2jB"
     },
     {
       "name": "Parachute",
       "artist": "Hayley Williams",
       "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/67/85/2567853a-dfde-a051-6ab6-3ae574d49639/57942.jpg/768x768bb.jpg",
-      "url": "https://open.spotify.com/track/5iALdwbhnUHa8zGStA3h1J"
+      "url": "https://open.spotify.com/track/7pasIrCqLFAOtPgXyuYHnV"
     },
     {
       "name": "Drag Path",
