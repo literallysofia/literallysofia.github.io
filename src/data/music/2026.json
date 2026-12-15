@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "fetchedAt": "2026-12-07T18:39:42.798Z",
-  "minutes": 11854,
+  "fetchedAt": "2026-12-15T00:48:05.327Z",
+  "minutes": 11868,
   "topGenre": "pop",
   "artists": 662,
   "topAlbums": [
@@ -73,7 +73,7 @@
     {
       "name": "hate that i made you love me",
       "artist": "Ariana Grande",
-      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/c3/77/51c37770-35e0-71e3-df52-7420e7d63898/26UM1IM51134.rgb.jpg/600x600bb.jpg",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/97/01/dc9701ca-b443-2a84-1966-bccee0adf0e7/26UMGIM66898.rgb.jpg/600x600bb.jpg",
       "url": "https://open.spotify.com/track/3sLsICFrhFhXZlRFb3f2jB"
     },
     {
