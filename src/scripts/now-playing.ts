@@ -19,6 +19,20 @@ export interface Track {
   receivedAt: number;
 }
 
+/**
+ * Spotify serves every cover in sizes picked by the id's prefix:
+ * 64px (…4851), 300px (…1e02, what the Worker sends), 640px (…b273)
+ * and a 2000px original (…82c1). Returns a srcset with the 640 and
+ * 2000 versions so big screens get a sharp cover; '' for other hosts.
+ */
+const SPOTIFY_COVER = /^(https:\/\/i\.scdn\.co\/image\/)ab67616d0000(?:4851|1e02|b273|82c1)([0-9a-f]+)$/;
+export function coverSrcset(url: string): string {
+  const match = url.match(SPOTIFY_COVER);
+  if (!match) return '';
+  const [, base, id] = match;
+  return `${base}ab67616d0000b273${id} 640w, ${base}ab67616d000082c1${id} 2000w`;
+}
+
 /** In `npm run dev` a static track always stands in for the Worker (see devTrack) */
 export const DEV_MOCK = 'dev-mock';
 export const endpoint: string = import.meta.env.DEV ? DEV_MOCK : import.meta.env.PUBLIC_NOW_PLAYING_URL || '';

@@ -18,7 +18,7 @@ import { endpoint } from '../scripts/now-playing';
     <!-- The status line says it out loud ("Listening now"), so the heading is for screen readers -->
     <h2 id="now-playing-label" class="sr-only">Now playing</h2>
     <a class="np-card" href="#" target="_blank" rel="noopener noreferrer">
-      <img class="np-art" alt="" width="64" height="64" />
+      <img class="np-art" alt="" width="64" height="64" sizes="(min-width: 769px) 34vw, 8.5rem" />
       <span class="np-info">
         <span class="np-status"><span class="np-dot" aria-hidden="true"></span><span data-np-status></span></span>
         <span class="np-title" data-np-title></span>
@@ -30,7 +30,7 @@ import { endpoint } from '../scripts/now-playing';
 </section>
 
 <script>
-  import { getNowPlaying } from '../scripts/now-playing';
+  import { coverSrcset, getNowPlaying } from '../scripts/now-playing';
 
   const POLL_MS = 30_000;
 
@@ -56,11 +56,14 @@ import { endpoint } from '../scripts/now-playing';
     const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     /** Resolve once the cover is ready (or failed, or slow), so the card never opens on a blank square */
+    // Loads the same candidate the card will pick, so the swap never shows a blurry step
     const preload = (src: string) =>
       Promise.race([
         new Promise<void>((resolve) => {
           const img = new Image();
           img.onload = img.onerror = () => resolve();
+          img.sizes = art.sizes;
+          img.srcset = coverSrcset(src);
           img.src = src;
         }),
         wait(1500),
@@ -102,6 +105,7 @@ import { endpoint } from '../scripts/now-playing';
           if (shown && !reducedMotion()) section!.classList.add('is-changing');
           await Promise.all([track.art ? preload(track.art) : null, shown && !reducedMotion() ? wait(250) : null]);
           card.href = track.url;
+          art.srcset = coverSrcset(track.art);
           art.src = track.art;
           field('title').textContent = track.title;
           field('artist').textContent = `${track.artist} · ${track.album}`;
