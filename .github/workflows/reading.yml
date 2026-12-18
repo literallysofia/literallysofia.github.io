@@ -1,7 +1,8 @@
 name: 📚 Refresh reading
 
-# Weekly sync of the "Currently Reading" books on the public Goodreads
-# profile into src/data/reading.json (the about page's Reading line).
+# Weekly sync of the "Currently Reading" shelf into src/data/reading.json
+# (the about page's Reading line), read from Goodreads' public shelf widget
+# since the shelf RSS feeds were retired in October 2026.
 # Commits only when the books change; deploy.yml redeploys after this
 # workflow (via workflow_run).
 # Uses Goodreads user 199717702 (override with the repository variable

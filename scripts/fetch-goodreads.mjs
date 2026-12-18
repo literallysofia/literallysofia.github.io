@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Fetch the "Currently Reading" books from a public Goodreads profile
- * and write them to src/data/reading.json.
+ * Fetch the "Currently Reading" books from a Goodreads profile and write
+ * them to src/data/reading.json.
  *
- * Reads the profile page itself (the shelf RSS needs the shelves to be
- * public). No auth is needed.
+ * Reads the shelf widget (/review/custom_widget/<user>), the embed
+ * Goodreads offers for blogs. It's public and needs no auth. The shelf
+ * RSS feeds were retired in October 2026, and the profile page now
+ * answers scripts with a bot check.
  *
  * Usage:
  *   GOODREADS_USER=<user id> node scripts/fetch-goodreads.mjs
@@ -20,6 +22,34 @@ if (!user || !/^\d+$/.test(user)) {
   process.exit(1);
 }
 
+// Goodreads caches a widget's books by widget_id, so every run asks with a fresh one
+const widgetId = `sync${Date.now()}`;
+const url = new URL(`https://www.goodreads.com/review/custom_widget/${user}`);
+url.search = new URLSearchParams({
+  shelf: 'currently-reading',
+  num_books: '10',
+  sort: 'date_added',
+  order: 'd',
+  widget_id: widgetId,
+}).toString();
+
+const res = await fetch(url, {
+  headers: { 'user-agent': 'Mozilla/5.0 (literallysofia.github.io reading sync)' },
+});
+if (!res.ok) {
+  console.error(`Goodreads responded ${res.status}. Leaving reading.json as is.`);
+  process.exit(1);
+}
+const script = await res.text();
+
+// The widget is a script: var widget_code = '<html>' then var widget_div = …
+const literal = script.match(/var widget_code = '([\s\S]*?)'\s*;?\s*\n\s*var widget_div/)?.[1];
+if (!literal) {
+  console.error('Unexpected widget response (did Goodreads change it?). Leaving reading.json as is.');
+  process.exit(1);
+}
+const html = literal.replace(/\\n/g, '\n').replace(/\\(["'\/\\])/g, '$1');
+
 const decode = (text) =>
   text
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
@@ -31,36 +61,22 @@ const decode = (text) =>
     .replace(/&amp;/g, '&')
     .trim();
 
-const res = await fetch(`https://www.goodreads.com/user/show/${user}`, {
-  headers: { 'user-agent': 'Mozilla/5.0 (literallysofia.github.io reading sync)' },
-});
-if (!res.ok) {
-  console.error(`Goodreads responded ${res.status}`);
-  process.exit(1);
-}
-const page = await res.text();
-
-const start = page.indexOf('id="currentlyReadingReviews"');
-if (start === -1) {
-  console.error('No "Currently Reading" box on the profile (is it public?). Leaving reading.json as is.');
-  process.exit(1);
-}
-const box = page.slice(start).split('class="bigBoxBottom"')[0];
-
-const books = box
-  .split('class="Updates')
+const books = html
+  .split('gr_custom_each_container')
   .slice(1)
   .map((entry) => {
-    const title = entry.match(/<a class="bookTitle" href="([^"]+)">([^<]+)<\/a>/);
-    const author = entry.match(/<a class="authorName" href="[^"]+">([^<]+)<\/a>/);
+    const title = entry.match(/gr_custom_title[^>]*>\s*<a[^>]*>([^<]+)<\/a>/)?.[1];
+    const author = entry.match(/gr_custom_author[^>]*>\s*by\s*<a[^>]*>([^<]+)<\/a>/)?.[1];
     if (!title || !author) return null;
+    // The cover file is named after the book id: …/books/1677267561l/123004944._SY75_.jpg
+    const bookId = entry.match(/\/books\/[^/]+\/(\d+)\./)?.[1];
     // "Queen of Shadows (Throne of Glass, #4)" → title + series
-    const [, name, series] = decode(title[2]).match(/^(.*?)(?:\s*\(([^)]*#[^)]*)\))?$/);
+    const [, name, series] = decode(title).match(/^(.*?)(?:\s*\(([^)]*#[^)]*)\))?$/);
     return {
       title: name,
       ...(series ? { series } : {}),
-      author: decode(author[1]),
-      url: new URL(title[1], 'https://www.goodreads.com').href,
+      author: decode(author),
+      url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : `https://www.goodreads.com/user/show/${user}`,
     };
   })
   .filter(Boolean);
