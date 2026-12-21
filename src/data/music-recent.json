@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T00:48:05.329Z",
+  "fetchedAt": "2026-12-21T14:27:46.810Z",
   "days": 28,
   "track": {
     "name": "Hanging Out To Dry",
@@ -9,10 +9,10 @@
     "plays": 7
   },
   "album": {
-    "name": "Dopamine Chamber",
-    "artist": "Fontaines D.C.",
-    "image": "https://i.scdn.co/image/ab67616d0000b273fbecc7ddcbffd09181ce01ba",
-    "url": "https://open.spotify.com/album/0JICUfSKOdGqzE9FJSrNci",
-    "plays": 13
+    "name": "Instinct",
+    "artist": "Angèle",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/39/8c/bc398c3b-f73a-0d32-a375-58b9778af5f3/196874659786.jpg/768x768bb.jpg",
+    "url": null,
+    "plays": 23
   }
 }

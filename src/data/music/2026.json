@@ -1,9 +1,9 @@
 {
   "year": 2026,
-  "fetchedAt": "2026-12-15T00:48:05.327Z",
-  "minutes": 11868,
+  "fetchedAt": "2026-12-21T14:27:46.808Z",
+  "minutes": 11984,
   "topGenre": "pop",
-  "artists": 662,
+  "artists": 664,
   "topAlbums": [
     {
       "name": "Ego Death At A Bachelorette Party",
@@ -30,10 +30,10 @@
       "url": null
     },
     {
-      "name": "Dopamine Chamber",
-      "artist": "Fontaines D.C.",
-      "image": "https://i.scdn.co/image/ab67616d0000b273fbecc7ddcbffd09181ce01ba",
-      "url": "https://open.spotify.com/album/0JICUfSKOdGqzE9FJSrNci"
+      "name": "PRIMA",
+      "artist": "ADÉLA",
+      "image": "https://i.scdn.co/image/ab67616d0000b273ac9d5d5263e9f03802d6864c",
+      "url": "https://open.spotify.com/album/2yDFVH9CeOHt0sc9eI0aBs"
     }
   ],
   "topArtists": [
