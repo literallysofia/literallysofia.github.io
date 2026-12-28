@@ -1,10 +1,10 @@
 {
   "film": {
-    "title": "You Can See Everything",
+    "title": "Dune: Part Three",
     "year": 2026,
-    "rating": null,
+    "rating": 3.5,
     "rewatch": false,
-    "watchedDate": "2026-11-26",
-    "url": "https://letterboxd.com/film/you-can-see-everything/"
+    "watchedDate": "2026-12-27",
+    "url": "https://letterboxd.com/film/dune-part-three/"
   }
 }
