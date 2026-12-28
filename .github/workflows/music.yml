@@ -1,19 +1,24 @@
 name: 🎧 Refresh music
 
-# Weekly stats.fm snapshot for the current year, plus a manual run
-# for any past year. Commits src/data/music/<year>.json; deploy.yml
-# redeploys after this workflow (via workflow_run).
+# stats.fm snapshot for the current year, plus a manual run
+# for any past year. Commits src/data/music/<year>.json.
+# Scheduled weekly by scheduled-refresh.yml (one deploy for every sync);
+# a manual run here redeploys on its own (deploy.yml, via workflow_run).
 # Uses the public stats.fm profile "literallysofia" (override with the
 # repository variable STATSFM_USER). Concerts sync on their own in
 # concerts.yml.
 on:
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch:
     inputs:
       year:
         description: "Year to snapshot (defaults to the current year)"
         required: false
+  # Run by scheduled-refresh.yml, which deploys once after all the syncs
+  workflow_call:
+    outputs:
+      changed:
+        description: "true when this sync committed new data"
+        value: ${{ jobs.snapshot.outputs.changed }}
 
 permissions:
   contents: write
@@ -21,9 +26,13 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: source
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -36,9 +45,16 @@ jobs:
         run: node scripts/fetch-statsfm.mjs ${{ inputs.year && format('--year {0}', inputs.year) || '' }}
 
       - name: Commit if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/music src/data/music-recent.json
-          git diff --cached --quiet || git commit -m "chore: refresh music recap"
-          git push
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh music recap"
+            git pull --rebase origin source
+            git push origin HEAD:source
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi

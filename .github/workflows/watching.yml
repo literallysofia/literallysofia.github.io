@@ -1,15 +1,19 @@
 name: 🎬 Refresh watching
 
-# Weekly sync of the last watched film on the public Letterboxd profile
+# Sync of the last watched film on the public Letterboxd profile
 # into src/data/watching.json (the about page's Watched line).
-# Commits only when the film changes; deploy.yml redeploys after this
-# workflow (via workflow_run).
+# Commits only when the film changes. Scheduled weekly by
+# scheduled-refresh.yml; a manual run here redeploys on its own.
 # Uses Letterboxd user "literallysofia" (override with the repository
 # variable LETTERBOXD_USER).
 on:
-  schedule:
-    - cron: "30 6 * * 1"
   workflow_dispatch:
+  # Run by scheduled-refresh.yml, which deploys once after all the syncs
+  workflow_call:
+    outputs:
+      changed:
+        description: "true when this sync committed new data"
+        value: ${{ jobs.sync.outputs.changed }}
 
 permissions:
   contents: write
@@ -17,9 +21,13 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: source
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -32,10 +40,16 @@ jobs:
         run: node scripts/fetch-letterboxd.mjs
 
       - name: Commit if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/watching.json
-          git diff --cached --quiet || git commit -m "chore: refresh last watched film"
-          git pull --rebase
-          git push
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh last watched film"
+            git pull --rebase origin source
+            git push origin HEAD:source
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi

@@ -3,10 +3,12 @@ name: 🚀 Deploy to GitHub Pages
 on:
   push:
     branches: [source]
-  # Pushes made by the music and reading workflows don't trigger `push`, so redeploy after them
+  # Bot pushes don't trigger `push`. A manual run of one sync redeploys
+  # after it here; scheduled-refresh.yml calls this once after all of them.
   workflow_run:
     workflows: ["🎧 Refresh music", "📚 Refresh reading", "🎬 Refresh watching", "🎸 Refresh concerts"]
     types: [completed]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -20,10 +22,15 @@ concurrency:
 
 jobs:
   build:
+    # Skip when the sync that triggered this failed
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      # The branch tip: a scheduled refresh starts from an older commit than its syncs pushed
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: source
 
       - name: Setup Node
         uses: actions/setup-node@v7

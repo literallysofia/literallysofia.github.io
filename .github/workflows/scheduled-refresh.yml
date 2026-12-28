@@ -1,0 +1,49 @@
+name: ✨ Weekly refresh
+
+# The one schedule for every data sync, so a refresh means one deploy,
+# not one per sync. Mondays: music, reading and watching. The 1st of the
+# month: concerts. Each sync runs in turn (they all push to source), and
+# the site redeploys once at the end, only if something changed.
+# Every sync still has its own workflow for manual runs.
+# "Run workflow" here refreshes everything at once.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # weekly: music, reading, watching
+    - cron: "0 7 1 * *" # monthly: concerts
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scheduled-refresh
+  cancel-in-progress: false
+
+jobs:
+  music:
+    if: github.event.schedule != '0 7 1 * *'
+    uses: ./.github/workflows/music.yml
+
+  # !cancelled(): one failing sync (say Goodreads is down) doesn't stop the rest
+  reading:
+    needs: music
+    if: ${{ !cancelled() && github.event.schedule != '0 7 1 * *' }}
+    uses: ./.github/workflows/reading.yml
+
+  watching:
+    needs: reading
+    if: ${{ !cancelled() && github.event.schedule != '0 7 1 * *' }}
+    uses: ./.github/workflows/watching.yml
+
+  concerts:
+    needs: watching
+    if: ${{ !cancelled() && github.event.schedule != '0 6 * * 1' }}
+    uses: ./.github/workflows/concerts.yml
+    secrets: inherit
+
+  deploy:
+    needs: [music, reading, watching, concerts]
+    if: ${{ !cancelled() && contains(needs.*.outputs.changed, 'true') }}
+    uses: ./.github/workflows/deploy.yml
