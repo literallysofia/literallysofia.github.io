@@ -16,6 +16,8 @@ const aboutCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/about' }),
   schema: z.object({
     title: z.string(),
+    /** City-level only, shown with a pin under the About title */
+    location: z.string().optional(),
     likes: z.string(),
     currently: z.array(
       z.object({
@@ -28,6 +30,9 @@ const aboutCollection = defineCollection({
       z.object({
         date: z.string(),
         degree: z.string(),
+        /** Shown muted under the degree, with the optional focus */
+        school: z.string().optional(),
+        focus: z.string().optional(),
         web: z.string(),
         /** The thesis, linked beside the degree */
         link: z.string().optional(),

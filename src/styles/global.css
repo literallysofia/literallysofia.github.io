@@ -204,7 +204,9 @@ ol {
 .btn-outline {
   color: var(--color-text);
   background-color: transparent;
-  border-width: 0.5px;
+  /* 1px: a 0.5px border rounds unevenly and shimmers on the hover lift */
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--color-text) 35%, transparent);
 }
 
 /* ================================================

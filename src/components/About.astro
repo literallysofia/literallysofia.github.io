@@ -34,6 +34,8 @@ const layouts = [
 interface Education {
   date: string;
   degree: string;
+  school?: string;
+  focus?: string;
   web: string;
   link?: string;
 }
@@ -51,18 +53,24 @@ interface Current {
 
 interface Props {
   title: string;
+  location?: string;
   likes: string;
   currently: Current[];
   education: Education[];
   languages: Language[];
 }
 
-const { title, likes, currently, education, languages } = Astro.props;
+const { title, location, likes, currently, education, languages } = Astro.props;
 
 const linkedin = siteConfig.socialMedia.find((social) => social.name === 'LinkedIn');
 
-/** "Sep 2015 - Jul 2020" → "2020" */
-const endYear = (date: string) => date.match(/(\d{4})\s*$/)?.[1] ?? date;
+/** "Sep 2015 - Jul 2020" → "2015 – 20", like the home experience rows (one year when both match) */
+const yearRange = (date: string) => {
+  const years = date.match(/\d{4}/g);
+  if (!years) return date;
+  const [start, end = start] = [years[0], years.at(-1)];
+  return start === end ? start : `${start} – ${end.slice(2)}`;
+};
 
 /** Currently reading, synced weekly from Goodreads (scripts/fetch-goodreads.mjs) */
 const { books } = reading;
@@ -86,6 +94,7 @@ const stars = film?.rating ? '★'.repeat(Math.floor(film.rating)) + (film.ratin
       <h1 id="about-heading" class="page-title animate-fade-in-up">{title}</h1>
       <div class="about-bio muted animate-fade-in-up animate-delay-1">
         <slot />
+        {location && <p><span aria-hidden="true">📍</span> {location}</p>}
       </div>
 
       <div class="about-likes animate-fade-in-up animate-delay-2">
@@ -154,14 +163,19 @@ const stars = film?.rating ? '★'.repeat(Math.floor(film.rating)) + (film.ratin
           <div class="row">
             <span>
               <a class="link" href={edu.web} target="_blank" rel="noopener noreferrer">{edu.degree}</a>
-              {edu.link && (
-                <>
-                  {' · '}
-                  <a class="link" href={edu.link} target="_blank" rel="noopener noreferrer">thesis ↗</a>
-                </>
+              {(edu.school || edu.focus || edu.link) && (
+                <span class="edu-detail muted">
+                  {[edu.school, edu.focus].filter(Boolean).join(' · ')}
+                  {edu.link && (
+                    <>
+                      {(edu.school || edu.focus) && ' · '}
+                      <a class="link" href={edu.link} target="_blank" rel="noopener noreferrer">thesis ↗</a>
+                    </>
+                  )}
+                </span>
               )}
             </span>
-            <span>{endYear(edu.date)}</span>
+            <span>{yearRange(edu.date)}</span>
           </div>
         ))}
       </div>
