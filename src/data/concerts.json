@@ -1,5 +1,73 @@
 [
   {
+    "name": "NOS Alive 2027",
+    "festival": true,
+    "favourite": false,
+    "date": "2027-07-08",
+    "artist": "NOS Alive 2027",
+    "support": [],
+    "venue": "",
+    "city": "",
+    "upcoming": true
+  },
+  {
+    "name": "Primavera Sound Porto 2027",
+    "festival": true,
+    "favourite": false,
+    "date": "2027-06-10",
+    "artist": "Fontaines D.C., Hayley Williams",
+    "support": [],
+    "venue": "Primavera Sound Porto",
+    "city": "Porto, Portugal",
+    "upcoming": true
+  },
+  {
+    "name": "The Hayley Williams Show",
+    "festival": false,
+    "favourite": false,
+    "date": "2027-06-08",
+    "artist": "Hayley Williams",
+    "support": [],
+    "venue": "Cavea-Auditorium Parco della Musica",
+    "city": "Rome, Italy",
+    "upcoming": true
+  },
+  {
+    "name": "The Greatest Show On Earth World Tour",
+    "festival": false,
+    "favourite": false,
+    "date": "2027-05-27",
+    "artist": "U2",
+    "support": [
+      "Wolf Alice"
+    ],
+    "venue": "Estádio da Luz",
+    "city": "Lisbon, Portugal",
+    "upcoming": true
+  },
+  {
+    "name": "ISTO É UM ASSUNTO SÉRIO",
+    "festival": false,
+    "favourite": false,
+    "date": "2027-04-24",
+    "artist": "Valter Lobo",
+    "support": [],
+    "venue": "Casa da Música",
+    "city": "Porto, Portugal",
+    "upcoming": true
+  },
+  {
+    "name": "A Flor do Recomeço",
+    "festival": false,
+    "favourite": false,
+    "date": "2027-03-06",
+    "artist": "Salvador Sobral",
+    "support": [],
+    "venue": "Casa da Música",
+    "city": "Porto, Portugal",
+    "upcoming": true
+  },
+  {
     "name": "The Lost Tour",
     "festival": false,
     "favourite": false,
